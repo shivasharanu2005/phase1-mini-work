@@ -11,10 +11,10 @@ import {
 
 const techStack = [
   { name: "React 18", desc: "UI library for building interactive interfaces", icon: "⚛️" },
-  { name: "python", desc: "Strongly typed python for safer code", icon: "🔷" },
+  { name: "TypeScript", desc: "Strongly typed JavaScript for safer code", icon: "🔷" },
   { name: "Tailwind CSS", desc: "Utility-first CSS for responsive design", icon: "🎨" },
   { name: "Vite", desc: "Lightning-fast build tool and dev server", icon: "⚡" },
-  { name: "java script", desc: "Performant form handling with validation", icon: "📋" },
+  { name: "Node.js / Express", desc: "Backend server with RESTful API endpoints", icon: "📋" },
   { name: "Lucide Icons", desc: "Clean and consistent icon library", icon: "✨" },
 ];
 
@@ -50,7 +50,7 @@ const modules = [
 ];
 
 const team = [
-  { name: "Project Guide", role: "raplit ai website", dept: "HOD, Aritificial intelligence and machine learning" },
+  { name: "Project Guide", role: "Faculty Advisor", dept: "HOD, Artificial Intelligence and Machine Learning" },
   { name: "Developer", role: "Second Year Student", dept: "B.Tech AIML" },
   { name: "Project Type", role: "Second Year Project", dept: "Academic Year 2025-26" },
 ];

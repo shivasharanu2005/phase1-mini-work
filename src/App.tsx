@@ -22,7 +22,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-import { ConfigError } from "@/components/ConfigError";
+
 
 function Router() {
   return (
@@ -40,16 +40,6 @@ function Router() {
 }
 
 function App() {
-  const isConfigured = 
-    import.meta.env.VITE_SUPABASE_URL && 
-    import.meta.env.VITE_SUPABASE_URL !== "REPLACE_WITH_YOUR_SUPABASE_URL" &&
-    import.meta.env.VITE_SUPABASE_ANON_KEY &&
-    import.meta.env.VITE_SUPABASE_ANON_KEY !== "REPLACE_WITH_YOUR_ANON_PUBLIC_KEY";
-
-  if (!isConfigured) {
-    return <ConfigError />;
-  }
-
   return (
     <TooltipProvider>
       <StudentProvider>

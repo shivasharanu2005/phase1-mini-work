@@ -130,7 +130,7 @@ async function startServer() {
       );
     }
     saveDb();
-    console.log("✅ Seeded 8 initial students");
+    console.log("✅ Seeded 9 initial students");
   }
 
   // ==================== API ROUTES ====================

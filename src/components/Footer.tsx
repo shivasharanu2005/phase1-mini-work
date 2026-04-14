@@ -67,8 +67,8 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-sidebar-border mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-sidebar-foreground/50">
-          <p>2026 Student Management System.Second Year Engineering Project.</p>
-          <p>Built with React, TypeScript,CSS & python</p>
+          <p>© 2026 Student Management System. Second Year Engineering Project.</p>
+          <p>Built with React, TypeScript, Tailwind CSS & Node.js</p>
         </div>
       </div>
     </footer>

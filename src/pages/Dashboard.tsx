@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useStudents } from "@/context/StudentContext";
 import { Student, DEPARTMENTS } from "@/lib/data";
@@ -54,11 +54,6 @@ export default function Dashboard() {
   const { students, addStudent, deleteStudent, updateStudent, isLoggedIn } = useStudents();
   const [, navigate] = useLocation();
 
-  if (!isLoggedIn) {
-    navigate("/login");
-    return null;
-  }
-
   const [search, setSearch] = useState("");
   const [deptFilter, setDeptFilter] = useState("");
   const [yearFilter, setYearFilter] = useState("");
@@ -69,6 +64,16 @@ export default function Dashboard() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [formError, setFormError] = useState("");
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      navigate("/login");
+    }
+  }, [isLoggedIn, navigate]);
+
+  if (!isLoggedIn) {
+    return null;
+  }
 
   const filtered = useMemo(() => {
     return students

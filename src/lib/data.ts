@@ -1,5 +1,3 @@
-import { availableMemory } from "node:process";
-
 export type Student = {
   id: number;
   name: string;

@@ -124,7 +124,7 @@ export default function Home() {
               { label: "Total Students", value: students.length },
               { label: "Active Students", value: students.filter((s) => s.status === "active").length },
               { label: "Departments", value: 8 },
-              { label: "Avg CGPA", value: (students.reduce((a, s) => a + s.cgpa, 0) / students.length).toFixed(1) },
+              { label: "Avg CGPA", value: students.length ? (students.reduce((a, s) => a + s.cgpa, 0) / students.length).toFixed(1) : "0.0" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-3xl font-bold text-primary mb-1">{stat.value}</div>

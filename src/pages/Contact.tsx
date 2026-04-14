@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle, Clock, MessageSquare } from "lucide-react";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@/lib/supabase";
 
 const contactInfo = [
   {
@@ -48,19 +48,12 @@ export default function Contact() {
     setError("");
 
     try {
-      const { error: submitError } = await supabase
-        .from('contacts')
-        .insert([
-          {
-            name: formData.name,
-            email: formData.email,
-            subject: formData.subject,
-            message: formData.message,
-            date: new Date().toISOString().split("T")[0]
-          }
-        ]);
+      const date = new Date().toISOString().split("T")[0];
+      const { error: supaError } = await supabase
+        .from("contacts")
+        .insert([{ ...formData, date }]);
 
-      if (submitError) throw submitError;
+      if (supaError) throw supaError;
       setSubmitted(true);
     } catch (err: any) {
       console.error("Submission failed:", err);

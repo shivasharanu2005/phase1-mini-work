@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { Student } from "@/lib/data";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@/lib/supabase";
 
 type StudentContextType = {
   students: Student[];
@@ -31,10 +31,10 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   const fetchStudents = async () => {
     try {
       const { data, error } = await supabase
-        .from('students')
-        .select('*')
-        .order('id', { ascending: true });
-      
+        .from("students")
+        .select("*")
+        .order("id", { ascending: true });
+
       if (error) throw error;
       setStudents(data || []);
     } catch (err) {
@@ -44,18 +44,24 @@ export function StudentProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const addStudent = async (data: Omit<Student, "id" | "avatar">) => {
-    const avatar = data.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
+  const addStudent = async (studentData: Omit<Student, "id" | "avatar">) => {
     try {
-      const { data: newStudent, error } = await supabase
-        .from('students')
-        .insert([{ ...data, avatar }])
+      const avatar = studentData.name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2);
+
+      const { data, error } = await supabase
+        .from("students")
+        .insert([{ ...studentData, avatar }])
         .select()
         .single();
 
       if (error) throw error;
-      if (newStudent) {
-        setStudents((prev) => [...prev, newStudent]);
+      if (data) {
+        setStudents((prev) => [...prev, data]);
       }
     } catch (err) {
       console.error("Failed to add student:", err);
@@ -65,9 +71,9 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   const deleteStudent = async (id: number) => {
     try {
       const { error } = await supabase
-        .from('students')
+        .from("students")
         .delete()
-        .eq('id', id);
+        .eq("id", id);
 
       if (error) throw error;
       setStudents((prev) => prev.filter((s) => s.id !== id));
@@ -76,23 +82,29 @@ export function StudentProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const updateStudent = async (id: number, data: Partial<Student>) => {
-    const updateData = { ...data };
-    if (data.name) {
-      updateData.avatar = data.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
-    }
-    
+  const updateStudent = async (id: number, studentData: Partial<Student>) => {
     try {
-      const { data: updated, error } = await supabase
-        .from('students')
-        .update(updateData)
-        .eq('id', id)
+      // Recompute avatar if name changed
+      const updatePayload: Partial<Student> = { ...studentData };
+      if (studentData.name) {
+        updatePayload.avatar = studentData.name
+          .split(" ")
+          .map((n) => n[0])
+          .join("")
+          .toUpperCase()
+          .slice(0, 2);
+      }
+
+      const { data, error } = await supabase
+        .from("students")
+        .update(updatePayload)
+        .eq("id", id)
         .select()
         .single();
 
       if (error) throw error;
-      if (updated) {
-        setStudents((prev) => prev.map((s) => (s.id === id ? updated : s)));
+      if (data) {
+        setStudents((prev) => prev.map((s) => (s.id === id ? data : s)));
       }
     } catch (err) {
       console.error("Failed to update student:", err);
@@ -103,19 +115,19 @@ export function StudentProvider({ children }: { children: ReactNode }) {
 
   const login = async (username: string, password: string) => {
     try {
-      const { data: user, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('username', username)
-        .eq('password', password)
+      const { data, error } = await supabase
+        .from("users")
+        .select("*")
+        .eq("username", username)
+        .eq("password", password)
         .single();
 
-      if (error || !user) {
+      if (error || !data) {
         return false;
       }
 
       setIsLoggedIn(true);
-      setCurrentUser(user.username === "admin" ? "Administrator" : user.username);
+      setCurrentUser(data.username === "admin" ? "Administrator" : data.username);
       return true;
     } catch (err) {
       console.error("Login failed:", err);
